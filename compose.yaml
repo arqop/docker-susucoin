@@ -1,0 +1,23 @@
+services:
+  susucoin-coind:
+    image: ghcr.io/arqop/susucoin:v0.16.99.2
+    platform: linux/amd64
+    restart: unless-stopped
+    stop_grace_period: 2m
+    cpus: 0.5
+    mem_limit: 1024m
+    user: "10001:10001"
+    command: ["-datadir=/home/susucoin/.susucoin", "-conf=/home/susucoin/.susucoin/susucoin.conf", "-daemon=0", "-printtoconsole"]
+    ports: ["8877:8877/tcp"]
+    volumes:
+      - type: bind
+        source: ./susucoin-data
+        target: /home/susucoin/.susucoin
+        bind: {create_host_path: false}
+    healthcheck:
+      test: ["CMD", "susucoin-cli", "-datadir=/home/susucoin/.susucoin", "-conf=/home/susucoin/.susucoin/susucoin.conf", "-rpcconnect=127.0.0.1", "getblockcount"]
+      interval: 30s
+      timeout: 10s
+      retries: 6
+      start_period: 2m
+    logging: {driver: local}
