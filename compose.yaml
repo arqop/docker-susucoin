@@ -1,5 +1,7 @@
 services:
   susucoin-coind:
+    networks:
+      - susucoin_rpc_backend
     image: ghcr.io/arqop/susucoin:v0.16.99.2
     platform: linux/amd64
     restart: unless-stopped
@@ -21,3 +23,11 @@ services:
       retries: 6
       start_period: 2m
     logging: {driver: local}
+
+networks:
+  susucoin_rpc_backend:
+    driver: bridge
+    enable_ipv6: true
+    ipam:
+      config:
+        - subnet: "10.240.29.0/24"
