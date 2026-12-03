@@ -2,7 +2,7 @@ services:
   susucoin-coind:
     networks:
       - susucoin_rpc_backend
-    image: ghcr.io/arqop/susucoin:v0.16.99.2
+    image: ghcr.io/arqop/susucoin:v0.16.99.2-arqop1
     platform: linux/amd64
     restart: unless-stopped
     stop_grace_period: 2m
